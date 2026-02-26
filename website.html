@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>FitLife - Personal Fitness Trainer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            scroll-behavior: smooth;
+        }
+        <style>
+  body {
+    scroll-behavior: smooth;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  /* Navbar */
+  .navbar {
+    background: linear-gradient(90deg, #000000, #1f1f1f);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  }
+
+  .navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+  }
+
+  .nav-link {
+    transition: 0.3s;
+  }
+
+  .nav-link:hover {
+    color: #0d6efd !important;
+  }
+
+  /* Hero Section */
+  .hero {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                url('https://images.unsplash.com/photo-1554284126-aa88f22d8b74');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    animation: fadeInDown 1.5s ease-in-out;
+  }
+
+  .hero p {
+    animation: fadeInUp 2s ease-in-out;
+  }
+
+  .hero .btn {
+    padding: 12px 30px;
+    border-radius: 30px;
+    transition: 0.3s;
+  }
+
+  .hero .btn:hover {
+    background-color: #0b5ed7;
+    transform: scale(1.05);
+  }
+
+  /* Section Padding */
+  .section-padding {
+    padding: 90px 0;
+  }
+
+  /* Cards */
+  .card {
+    border: none;
+    border-radius: 15px;
+    transition: all 0.4s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  }
+
+  .card h4 {
+    font-weight: 600;
+  }
+
+  /* Pricing Highlight */
+  #pricing .border-primary {
+    border: 2px solid #0d6efd !important;
+    transform: scale(1.05);
+  }
+
+  /* Buttons */
+  .btn {
+    border-radius: 25px;
+    padding: 10px 25px;
+    transition: all 0.3s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+
+  /* BMI Section */
+  #bmi .card {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  }
+
+  #result {
+    font-weight: bold;
+    color: #198754;
+  }
+
+  /* Contact Form */
+  form input, 
+  form textarea {
+    border-radius: 10px !important;
+    border: 1px solid #ddd !important;
+    transition: 0.3s;
+  }
+
+  form input:focus,
+  form textarea:focus {
+    border-color: #0d6efd !important;
+    box-shadow: 0 0 8px rgba(13,110,253,0.3) !important;
+  }
+
+  /* Footer */
+  footer {
+    background: linear-gradient(90deg, #000000, #1f1f1f);
+    color: white;
+    padding: 25px 0;
+    font-size: 0.9rem;
+  }
+
+  /* Animations */
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Smooth Section Title */
+  h2 {
+    font-weight: bold;
+    position: relative;
+    display: inline-block;
+  }
+
+  h2::after {
+    content: '';
+    width: 60%;
+    height: 4px;
+    background: #0d6efd;
+    position: absolute;
+    left: 20%;
+    bottom: -10px;
+    border-radius: 10px;
+  }
+</style>
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url('https://images.unsplash.com/photo-1554284126-aa88f22d8b74');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            transition: 0.3s;
+        }
+
+        footer {
+            background: #111;
+            color: white;
+            padding: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">FitLife</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#bmi">BMI Calculator</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Transform Your Body & Mind</h1>
+            <p class="lead">Personalized training programs to achieve your dream fitness goals.</p>
+            <a href="#pricing" class="btn btn-primary btn-lg mt-3">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section-padding">
+        <div class="container text-center">
+            <h2 class="mb-5">Our Services</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card p-3 shadow">
+                        <h4>Personal Training</h4>
+                        <p>Customized workout plans tailored to your fitness level.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-3 shadow">
+                        <h4>Nutrition Guidance</h4>
+                        <p>Healthy meal planning & diet consultation support.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-3 shadow">
+                        <h4>Online Coaching</h4>
+                        <p>Virtual training sessions from anywhere in the world.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="bg-light section-padding">
+        <div class="container text-center">
+            <h2 class="mb-5">Pricing Plans</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card shadow p-4">
+                        <h4>Basic</h4>
+                        <h3>$29/month</h3>
+                        <p>Access to gym + group classes</p>
+                        <button class="btn btn-outline-primary">Choose Plan</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow p-4 border-primary">
+                        <h4>Standard</h4>
+                        <h3>$59/month</h3>
+                        <p>Personal trainer + diet plan</p>
+                        <button class="btn btn-primary">Choose Plan</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow p-4">
+                        <h4>Premium</h4>
+                        <h3>$99/month</h3>
+                        <p>All services + 24/7 support</p>
+                        <button class="btn btn-outline-primary">Choose Plan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BMI Calculator -->
+    <section id="bmi" class="section-padding">
+        <div class="container text-center">
+            <h2 class="mb-4">BMI Calculator</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card p-4 shadow">
+                        <input type="number" id="height" class="form-control mb-3" placeholder="Height (cm)">
+                        <input type="number" id="weight" class="form-control mb-3" placeholder="Weight (kg)">
+                        <button class="btn btn-success w-100" onclick="calculateBMI()">Calculate</button>
+                        <h4 class="mt-3" id="result"></h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="bg-light section-padding">
+        <div class="container text-center">
+            <h2 class="mb-4">Contact Us</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <form>
+                        <input type="text" class="form-control mb-3" placeholder="Your Name">
+                        <input type="email" class="form-control mb-3" placeholder="Your Email">
+                        <textarea class="form-control mb-3" rows="4" placeholder="Your Message"></textarea>
+                        <button class="btn btn-primary w-100">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <p>© 2026 FitLife Fitness. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- BMI Script -->
+    <script>
+        function calculateBMI() {
+            let height = document.getElementById("height").value / 100;
+            let weight = document.getElementById("weight").value;
+            let bmi = (weight / (height * height)).toFixed(2);
+
+            let result = document.getElementById("result");
+
+            if (bmi < 18.5) {
+                result.innerHTML = "Your BMI is " + bmi + " (Underweight)";
+            } else if (bmi < 24.9) {
+                result.innerHTML = "Your BMI is " + bmi + " (Normal weight)";
+            } else if (bmi < 29.9) {
+                result.innerHTML = "Your BMI is " + bmi + " (Overweight)";
+            } else {
+                result.innerHTML = "Your BMI is " + bmi + " (Obese)";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
